@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:_lab2.ViewModels"
+    x:Class="_lab2.MainPage"
+    Title="РОБОТА З ФАЙЛАМИ XML">
+
+    <ContentPage.BindingContext>
+        <vm:MainViewModel/>
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Padding="16" Spacing="12">
+
+        <Button Text="Вибрати XML файл" x:Name="BtnLoad" Clicked="BtnLoad_Click"/>
+
+        <Picker x:Name="AttributePicker" Title="Атрибут"/>
+
+        <Label Text="Стратегія:" FontAttributes="Bold"/>
+        <Picker x:Name="StrategyPicker" SelectedIndexChanged="StrategyPicker_SelectedIndexChanged">
+            <Picker.Items>
+                <x:String>LINQ</x:String>
+                <x:String>DOM</x:String>
+                <x:String>SAX</x:String>
+            </Picker.Items>
+        </Picker>
+
+        <Entry x:Name="KeywordEntry" Placeholder="Ключове слово"/>
+
+        <HorizontalStackLayout Spacing="8">
+            <Button Text="Пошук" Clicked="BtnSearch_Click"/>
+            <Button Text="Трансформувати в HTML" Clicked="BtnTransform_Click"/>
+            <Button Text="Очистити" Clicked="BtnClear_Click"/>
+            <Button Text="Вихід" Clicked="BtnExit_Click"/>
+        </HorizontalStackLayout>
+
+
+        <Label Text="Результати:" FontAttributes="Bold"/>
+        <ScrollView HeightRequest="300">
+            <Label x:Name="ResultLabel" LineBreakMode="WordWrap"/>
+        </ScrollView>
+
+    </VerticalStackLayout>
+</ContentPage>
