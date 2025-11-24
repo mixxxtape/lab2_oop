@@ -4,7 +4,6 @@ using System.IO;
 
 namespace _lab2
 {
-    // Менеджер, що інкапсулює вибір стратегії, файл та трансформацію
     public class XMLManager
     {
         public string? SelectedFilePath { get; private set; }
@@ -15,7 +14,6 @@ namespace _lab2
 
         public XMLManager()
         {
-            // стандартна стратегія
             Strategy = new XmlStrategyLinq();
         }
 
@@ -35,7 +33,6 @@ namespace _lab2
                 Strategy.Parse(SelectedFilePath);
         }
 
-        // keyword може бути пустим (тоді поверне всі, хто має атрибут/текст)
         public IEnumerable<string> Search(string? keyword)
         {
             string k = keyword ?? string.Empty;
@@ -43,7 +40,6 @@ namespace _lab2
             return Strategy.Search(a, k);
         }
 
-        // Встановити XSL файл для трансформації
         public void SetXsl(string xslPath)
         {
             if (string.IsNullOrWhiteSpace(xslPath))
@@ -54,7 +50,6 @@ namespace _lab2
             Transformer = new HtmlTransformer(xslPath);
         }
 
-        // Зберегти HTML у тій же папці, де XML (або інший вказаний шлях)
         public string TransformToHtml(string? outputPath = null)
         {
             if (Transformer == null)
@@ -78,3 +73,4 @@ namespace _lab2
         }
     }
 }
+
